@@ -1,0 +1,6 @@
+[submodule "GuySecretMessageFrontend"]
+	path = GuySecretMessageFrontend
+	url = https://github.com/Delfi-CH/GuySecretMessageFrontend.git
+[submodule "GuySecretMessage"]
+	path = GuySecretMessage
+	url = https://github.com/Delfi-CH/GuySecretMessage.git
