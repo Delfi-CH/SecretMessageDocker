@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mariadb:12
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: 1234
+      MARIADB_USER: user
+      MARIADB_PASSWORD: 1234
+      MARIADB_DATABASE: secretmessage
+    ports:
+      - 3306:3306
+    volumes:
+      - db_data:/var/lib/mysql
+
+  backend:
+    build:
+      context: ./GuySecretMessage
+      dockerfile: ./Dockerfile
+    restart: always
+    environment:
+      DATABASE_URL: jdbc:mariadb://db:3306/secretmessage
+      DATABASE_USER: user
+      DATABASE_PASSWORD: 1234
+    ports:
+      - 8080:8080
+
+  frontend:
+    build:
+      context: ./GuySecretMessageFrontend
+      dockerfile: ./Dockerfile
+    restart: always
+    ports:
+      - 80:80
+
+volumes:
+  db_data:
